@@ -561,6 +561,10 @@ def _render_disclaimer() -> None:
         "Past backtest performance does not guarantee future results. Walk-forward validation "
         "and significance tests reduce but do not eliminate overfitting risk. Always do your own due diligence."
     )
+    st.caption(
+        "QuantEngine v2 | Created by Ujan Ganguli (@UjanGanguli) | "
+        "Lead Developer: Shashank Singh (@ShashankS1011) | MIT License"
+    )
 
 
 # ══════════════════════════════════════════════════════════════════

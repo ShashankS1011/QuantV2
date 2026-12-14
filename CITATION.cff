@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "QuantEngine v2 (QuantV2): Multi-Factor Quantitative Strategy Lab"
+message: "If you use, fork, or build upon this software, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Ganguli
+    given-names: Ujan
+    alias: UjanGanguli
+  - family-names: Singh
+    given-names: Shashank
+    email: shashanksingh631@gmail.com
+    alias: ShashankS1011
+repository-code: "https://github.com/UjanGanguli/QuantV2"
+url: "https://github.com/UjanGanguli/QuantV2"
+license: MIT
+keywords:
+  - quantitative-finance
+  - algorithmic-trading
+  - backtesting
+  - nse-india
+  - multi-factor
+  - portfolio-optimization
+  - walk-forward-optimization
+  - streamlit

@@ -13,6 +13,9 @@ A quantitative trading research and backtesting application built with Streamlit
 - [Performance Metrics](#performance-metrics)
 - [Stock Universe](#stock-universe)
 - [Project Structure](#project-structure)
+- [Authors & Maintainers](#authors--maintainers)
+- [Contributing](#contributing)
+- [Citation & Attribution](#citation--attribution)
 - [Security](#security)
 - [Disclaimer](#disclaimer)
 - [License](#license)
@@ -256,9 +259,15 @@ QuantV2/
 ├── .devcontainer/
 │   └── devcontainer.json      # Dev container setup with runtime & dev dependencies
 ├── .github/
+│   ├── CODEOWNERS             # Code owner review rules protecting core and legal files
 │   ├── dependabot.yml         # Weekly pip and GitHub Actions dependency updates
+│   ├── PULL_REQUEST_TEMPLATE.md # Pull request checklist and MIT DCO confirmation
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md      # Structured bug report template
+│   │   ├── config.yml         # Redirects security reports to private advisories
+│   │   └── feature_request.md # Feature & quantitative enhancement proposal template
 │   └── workflows/
-│       ├── ci.yml             # Ruff lint, py_compile, and pytest CI workflow
+│       ├── ci.yml             # Ruff lint, py_compile, and pytest-cov CI workflow
 │       └── codeql.yml         # CodeQL Python security analysis
 ├── tests/
 │   ├── test_app.py            # Mocked data layer, Plotly chart, zero-emoji, and AppTest tests
@@ -274,14 +283,34 @@ QuantV2/
 │   ├── cross_sectional.py     # Cross-Sectional portfolio analytics and L/S views
 │   ├── glossary.py            # Beginner-friendly finance and quant glossary view
 │   └── news.py                # Stock market and category news views
-├── pyproject.toml             # Ruff and pytest project configuration
+├── AUTHORS.md                 # Creator and lead maintainer attribution record
+├── CITATION.cff               # GitHub citation metadata (CFF 1.2.0)
+├── CODE_OF_CONDUCT.md         # Contributor Covenant v2.1 community standards
+├── CONTRIBUTING.md            # Contribution guide, test suite checks, and MIT DCO rules
+├── LICENSE                    # MIT License (Copyright 2026 Ujan Ganguli)
+├── NOTICE                     # Attribution retention and non-endorsement notice
+├── pyproject.toml             # Ruff, pytest, and coverage configuration
 ├── requirements.txt           # Runtime Python dependencies
 ├── requirements-dev.txt       # Development and testing dependencies
 ├── SECURITY.md                # Vulnerability reporting policy
-├── LICENSE                    # MIT License
 ├── README.md                  # Project documentation
 └── .gitignore                 # Git ignore rules
 ```
+
+## Authors & Maintainers
+
+- **Ujan Ganguli** ([@UjanGanguli](https://github.com/UjanGanguli)) — Original Creator & Project Owner (`Copyright (c) 2026 Ujan Ganguli`)
+- **Shashank Singh** ([@ShashankS1011](https://github.com/ShashankS1011)) — Lead Developer & Core Maintainer
+
+See [AUTHORS.md](AUTHORS.md) for full attribution details.
+
+## Contributing
+
+Contributions are welcome under an issue-first, test-verified workflow. Before opening a pull request, please read [CONTRIBUTING.md](CONTRIBUTING.md) and abide by the [Code of Conduct](CODE_OF_CONDUCT.md). All submissions are accepted under the [MIT License](LICENSE) while preserving [NOTICE](NOTICE) and original creator attribution.
+
+## Citation & Attribution
+
+If you use, fork, or reference `QuantEngine v2` in research or derivative projects, please retain [LICENSE](LICENSE) and [NOTICE](NOTICE) verbatim and cite the repository via [CITATION.cff](CITATION.cff) (also available from GitHub's **Cite this repository** sidebar widget).
 
 ## Security
 
@@ -293,4 +322,4 @@ This software is intended strictly for quantitative research and educational pur
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License (`Copyright (c) 2026 Ujan Ganguli`). See [LICENSE](LICENSE) and [NOTICE](NOTICE) for full license terms, attribution requirements, and non-endorsement protections.

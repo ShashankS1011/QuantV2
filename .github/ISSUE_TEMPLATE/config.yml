@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a Security Vulnerability Privately
+    url: https://github.com/UjanGanguli/QuantV2/security/advisories/new
+    about: Do not report security vulnerabilities in public issues. Use private Security Advisories instead.
