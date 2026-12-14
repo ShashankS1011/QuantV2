@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Unit tests for quant_engine core calculations, edge cases, and backtesting."""
 
 import numpy as np

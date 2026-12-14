@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Tests for Streamlit UI helpers, Plotly chart builders, and mocked yfinance data layer."""
 
 import sys
@@ -517,4 +520,11 @@ def test_open_source_governance_and_attribution_files():
     codeowners = (repo_root / ".github/CODEOWNERS").read_text(encoding="utf-8")
     assert "@UjanGanguli" in codeowners
     assert "@ShashankS1011" in codeowners
+
+    for py_path in repo_root.rglob("*.py"):
+        if ".venv" in py_path.parts or "__pycache__" in py_path.parts:
+            continue
+        header = py_path.read_text(encoding="utf-8")[:200]
+        assert "SPDX-FileCopyrightText: 2026 Ujan Ganguli" in header, f"Missing SPDX copyright in {py_path}"
+        assert "SPDX-License-Identifier: MIT" in header, f"Missing SPDX license id in {py_path}"
 

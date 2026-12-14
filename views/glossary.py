@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Beginner-friendly finance, trading, and quantitative terminology guide."""
 
 from typing import Dict, List

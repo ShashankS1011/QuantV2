@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Plotly charting builders for Quantitative Strategy Engine v2."""
 
 import numpy as np

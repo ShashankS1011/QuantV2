@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Market data fetching and caching utilities powered by Yahoo Finance."""
 
 import logging

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Single-Stock analysis workflow and results dashboard view."""
 
 import numpy as np

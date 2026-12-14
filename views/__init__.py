@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Shared UI helpers and view entrypoints for QuantEngine v2."""
 
 from .cross_sectional import handle_cross_sectional_mode

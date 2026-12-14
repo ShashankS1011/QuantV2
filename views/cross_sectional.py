@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
 """Cross-Sectional portfolio construction and analytics dashboard view."""
 
 import pandas as pd
