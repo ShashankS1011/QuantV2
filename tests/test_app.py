@@ -476,3 +476,45 @@ def test_no_emojis_or_pictographs_in_repo_files():
         rel = path.relative_to(repo_root)
         assert not bad, f"Unexpected emoji/pictograph characters in {rel}: {bad}"
 
+
+def test_open_source_governance_and_attribution_files():
+    import yaml
+
+    repo_root = Path(__file__).resolve().parent.parent
+    required_files = [
+        "LICENSE",
+        "NOTICE",
+        "AUTHORS.md",
+        "CITATION.cff",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        ".github/CODEOWNERS",
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/ISSUE_TEMPLATE/bug_report.md",
+        ".github/ISSUE_TEMPLATE/feature_request.md",
+        ".github/ISSUE_TEMPLATE/config.yml",
+    ]
+    for rel_path in required_files:
+        assert (repo_root / rel_path).is_file(), f"Missing open-source governance file: {rel_path}"
+
+    license_text = (repo_root / "LICENSE").read_text(encoding="utf-8")
+    assert "Copyright (c) 2026 Ujan Ganguli" in license_text
+
+    for doc in ("NOTICE", "AUTHORS.md", "README.md"):
+        content = (repo_root / doc).read_text(encoding="utf-8")
+        assert "Ujan Ganguli" in content, f"Missing creator attribution in {doc}"
+        assert "Shashank Singh" in content, f"Missing lead developer attribution in {doc}"
+
+    cff = yaml.safe_load((repo_root / "CITATION.cff").read_text(encoding="utf-8"))
+    assert cff["license"] == "MIT"
+    author_names = [(a["given-names"], a["family-names"]) for a in cff["authors"]]
+    assert ("Ujan", "Ganguli") in author_names
+    assert ("Shashank", "Singh") in author_names
+
+    issue_cfg = yaml.safe_load((repo_root / ".github/ISSUE_TEMPLATE/config.yml").read_text(encoding="utf-8"))
+    assert issue_cfg["contact_links"]
+    codeowners = (repo_root / ".github/CODEOWNERS").read_text(encoding="utf-8")
+    assert "@UjanGanguli" in codeowners
+    assert "@ShashankS1011" in codeowners
+
