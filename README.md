@@ -208,19 +208,36 @@ Pre-configured 20-stock NSE large-cap universe covering Energy, IT, Financials, 
 2. GitHub Releases: Releases are tagged on GitHub for stable version history.
 3. Application Workflow: As an application dashboard rather than a library, running via Streamlit Cloud or local virtual environment is the primary execution path.
 
+## Project Structure
+
+```text
+QuantV2/
+├── .github/                  # CI, Lint, and CodeQL workflows
+├── tests/                    # Offline pytest test suite
+├── views/                    # Streamlit dashboard view modules
+├── app.py                    # Streamlit application entrypoint
+├── charts.py                 # Plotly interactive chart builders
+├── data_layer.py             # yfinance market data loader and caching
+├── quant_engine.py           # Core quantitative signal, risk, and backtest engine
+├── pyproject.toml            # Ruff, pytest, and coverage configuration
+└── requirements.txt          # Runtime dependencies
+```
+
 ## Authors and Maintainers
 
-1. Original Creator and Repository Owner: Ujan Ganguli (UjanGanguli on GitHub)
-2. Core Maintainer and Code Reviewer: Shashank Singh (ShashankS1011 on GitHub)
+1. Original Creator and Repository Owner: Ujan Ganguli ([@UjanGanguli](https://github.com/UjanGanguli))
+2. Core Maintainer and Code Reviewer: Shashank Singh ([@ShashankS1011](https://github.com/ShashankS1011))
+
+See [AUTHORS.md](AUTHORS.md) for complete attribution records.
 
 ## Contributing
 
-See CONTRIBUTING.md for contribution guidelines and open issue details.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, development workflow, and open issue details.
 
 ## Security
 
-See SECURITY.md for vulnerability disclosure instructions.
+See [SECURITY.md](SECURITY.md) for vulnerability disclosure instructions.
 
 ## License
 
-Licensed under the MIT License. See LICENSE and NOTICE for details.
+Licensed under the MIT License. See [LICENSE](LICENSE) and [NOTICE](NOTICE) for details.
