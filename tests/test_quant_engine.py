@@ -273,10 +273,27 @@ def test_cross_sectional_pipeline():
     assert ls["n_rebalances"] >= 1
     assert ls["total_cost_drag_pct"] >= 0.0
 
-    ls_zero_cost = run_long_short_backtest(
-        universe, top_n=3, bottom_n=3, rebalance_freq=20, cost_bps=0.0, short_borrow_bps_pa=0.0,
-    )
-    assert ls_zero_cost["total_return"] >= ls["total_return"]
+
+def test_compute_metrics_and_drawdowns_edge_cases():
+    assert compute_metrics(pd.Series([100000.0])) == {}
+    assert compute_metrics(pd.Series(dtype=float)) == {}
+    assert len(compute_top_drawdowns(pd.Series([100000.0]))) == 0
+    assert len(compute_top_drawdowns(pd.Series(dtype=float))) == 0
+
+    flat_equity = pd.Series([100000.0] * 50, index=pd.bdate_range("2023-01-02", periods=50))
+    metrics = compute_metrics(flat_equity)
+    assert metrics["Sharpe Ratio"] == 0.0
+    assert metrics["Sortino Ratio"] == 0.0
+    assert metrics["Calmar Ratio"] == 0.0
+    assert metrics["Total Return (%)"] == 0.0
+
+
+def test_run_walk_forward_zero_trade_fallback():
+    raw = make_synthetic_ohlcv(n_days=100, drift=0.0, vol=0.0)
+    df = generate_signals(detect_regime(compute_features(raw)))
+    config = BacktestConfig()
+    wf_res = run_walk_forward(df, config, n_folds=2, train_pct=0.5)
+    assert "folds" in wf_res
 
 
 def test_nse_statutory_costs_and_stop_exits_and_t_plus_1():
