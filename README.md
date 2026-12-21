@@ -7,7 +7,6 @@
 [![CI Status](https://github.com/UjanGanguli/QuantV2/actions/workflows/ci.yml/badge.svg)](https://github.com/UjanGanguli/QuantV2/actions/workflows/ci.yml)
 [![Lint Status](https://github.com/UjanGanguli/QuantV2/actions/workflows/lint.yml/badge.svg)](https://github.com/UjanGanguli/QuantV2/actions/workflows/lint.yml)
 [![CodeQL Security](https://github.com/UjanGanguli/QuantV2/actions/workflows/codeql.yml/badge.svg)](https://github.com/UjanGanguli/QuantV2/actions/workflows/codeql.yml)
-[![Dependency Review](https://github.com/UjanGanguli/QuantV2/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/UjanGanguli/QuantV2/actions/workflows/dependency-review.yml)
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://quantv2.streamlit.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
