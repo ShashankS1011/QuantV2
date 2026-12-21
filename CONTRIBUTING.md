@@ -16,6 +16,12 @@ This repository is created and owned by **Ujan Ganguli** (`@UjanGanguli`) with *
    - Optionally sign off your commits with `git commit -s` (`Signed-off-by: Your Name <you@example.com>`).
    - Do **not** submit proprietary trading code, third-party copyleft snippets incompatible with MIT, API keys, credentials, or undisclosed non-public market data.
 
+## Finding Something to Work On
+
+We maintain an active backlog of **`good first issue`** items across bugs, features, and documentation (Issues #46, #51, and #63–#74).
+- Browse open issues labelled [`good first issue`](https://github.com/UjanGanguli/QuantV2/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- Comment on any issue to claim it, and we will gladly assign it to you!
+
 ## Development Workflow
 
 1. **Open or Pick an Issue First**: For new features or architectural changes, start with a GitHub Issue using our templates before writing a large PR so maintainers can align on scope.
