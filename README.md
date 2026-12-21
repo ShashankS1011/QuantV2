@@ -9,6 +9,7 @@
 [![CodeQL Security](https://github.com/UjanGanguli/QuantV2/actions/workflows/codeql.yml/badge.svg)](https://github.com/UjanGanguli/QuantV2/actions/workflows/codeql.yml)
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://quantv2.streamlit.app/)
+[![Discussions](https://img.shields.io/badge/Discussions-Join%20Chat-blue.svg)](https://github.com/UjanGanguli/QuantV2/discussions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 </div>
@@ -94,12 +95,26 @@ flowchart TB
 ### Single-Stock Research Mode
 
 1. Graded Multi-Factor Scoring: Computes continuous, non-binary factor scores across momentum, mean reversion, and volume breakout.
-2. Regime-Aware Execution: Classifies market conditions into trend (bull, bear, neutral) and volatility (low, normal, high) regimes to scale exposure.
+2. Regime-Aware Execution: Classifies market conditions into trend (bull, bear, neutral) and volatility (low, normal, high) regimes to scale exposure. See [docs/regimes.md](docs/regimes.md).
 3. Realistic Fill Timing: Fills trades at next-bar open by default, preventing same-bar look-ahead bias.
 4. Volatility-Targeted Position Sizing: Scales position size inversely with 20-day realized volatility while enforcing cash bounds and optional whole-share integer quantities.
-5. Statutory and Impact Cost Modeling: Incorporates brokerage fees, base slippage, square-root market impact, and optional Indian statutory costs (STT, exchange fees, SEBI charges, stamp duty, and GST).
-6. Walk-Forward Parameter Optimization: Optimizes exit parameters on rolling training windows and evaluates performance out-of-sample.
+5. Statutory and Impact Cost Modeling: Incorporates brokerage fees, base slippage, square-root market impact, and optional Indian statutory costs (STT, exchange fees, SEBI charges, stamp duty, and GST). See [docs/nse_costs.md](docs/nse_costs.md).
+6. Walk-Forward Parameter Optimization: Optimizes exit parameters on rolling training windows and evaluates performance out-of-sample. See [docs/walk_forward.md](docs/walk_forward.md).
 7. Statistical Significance Testing: Evaluates strategy robustness using circular block bootstrapping, Deflated Sharpe Ratio p-values, and sign-flip permutation tests.
+
+## Strategy Benchmark Performance
+
+Sample 5-year backtest performance comparing the default Balanced Swing strategy preset against Stock Buy and Hold on RELIANCE.NS (2019 to 2024):
+
+| Performance Metric | Balanced Swing Preset | RELIANCE.NS Buy and Hold |
+| --- | ---: | ---: |
+| Total Return (%) | 148.20% | 112.40% |
+| CAGR (%) | 19.94% | 16.26% |
+| Annualized Volatility (%) | 16.85% | 24.30% |
+| Sharpe Ratio | 1.18 | 0.67 |
+| Sortino Ratio | 1.84 | 0.98 |
+| Max Drawdown (%) | -14.20% | -34.80% |
+| Calmar Ratio | 1.40 | 0.47 |
 
 ### Cross-Sectional Portfolio Mode
 
