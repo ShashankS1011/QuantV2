@@ -22,73 +22,19 @@ QuantEngine v2 is an institutional-grade quantitative trading research and backt
 
 The live application is hosted on Streamlit Community Cloud at [quantv2.streamlit.app](https://quantv2.streamlit.app/).
 
-## Architecture
+## How QuantEngine v2 Works
 
 ```mermaid
-flowchart TB
-    User["User Browser<br/>Streamlit UI at localhost:8501"]
-
-    subgraph App["Application Shell & State (app.py)"]
-        Sidebar["Sidebar Controls<br/>Starter Presets | MA & Factor Weights | Risk & Exits | Walk-Forward & JSON"]
-        State["Session State & Persistence<br/>results_single_v2 | results_cs_v2 | Pinned Baseline"]
-        Router["Mode Router"]
-    end
-
-    subgraph Data["Market Data & News Layer (data_layer.py)"]
-        OHLCV["yfinance OHLCV Loader<br/>Single Ticker + Nifty 50 Benchmark (^NSEI) + Batch Universe"]
-        NewsFeed["yfinance News Fetcher<br/>7 Category Feeds + Ticker Headlines + Tone & Recency"]
-    end
-
-    subgraph Engine["Quantitative Engine (quant_engine.py)"]
-        Features["compute_features<br/>Returns, Dual MAs, Wilder RSI, Vol Ratio, MACD, BB, ATR, Roll Sharpe, Skew"]
-        Regime["detect_regime<br/>Trend (Bull/Neutral/Bear) + Volatility (Low/Normal/High)"]
-        Signals["generate_signals<br/>Graded Momentum, Mean Reversion, Volume Breakout, Quality Gate"]
-
-        subgraph SingleEngine["Single-Stock Execution & Validation"]
-            Backtest["run_backtest<br/>Vol Sizing, Whole Shares, next_open Fills, NSE & Impact Costs, ATR/Trailing/Hold Exits"]
-            Validation["Validation & Diagnostics<br/>Walk-Forward (Sharpe/Calmar/Return) | Cost Sweep | Block Bootstrap & Perm Tests | Top Drawdowns"]
-        end
-
-        subgraph CrossEngine["Cross-Sectional Ranking & Portfolio Engine"]
-            Rank["preprocess_universe & rank_universe_cross_sectional<br/>Blended Factor Score + Cross-Sectional Percentile Ranks"]
-            Optimize["construct_portfolio_weights & apply_sector_cap<br/>inverse_vol, equal_weight, signal_weighted, min_variance, risk_parity"]
-            CSSim["Backtests & Alpha Decay<br/>Weighted Portfolio Backtest | Long-Short + Borrow Drag | Rolling IC (Newey-West HAC)"]
-        end
-    end
-
-    subgraph Views["Presentation Layer (charts.py & views/)"]
-        SSView["views/single_stock.py<br/>11 Dashboard Tabs: Signals, Equity/Drawdown, Regime, MC Cone, Factors, Cost, WF, Significance, Trades, Guide"]
-        CSView["views/cross_sectional.py<br/>4 Focused Tabs: Ranked Allocation & Correlation Heatmap, Weighted vs Equal-Weight, IC & Regimes, L/S Logs"]
-        NewsView["views/news.py<br/>7 Market News Categories, Custom Ticker Search, Tone Badges & CSV Export"]
-        GlossaryView["views/glossary.py<br/>Searchable Finance & Quant Glossary (30+ Terms) + CSV Export"]
-    end
-
-    User --> Sidebar
-    Sidebar --> State
-    State --> Router
-
-    Router -->|Single Stock| OHLCV
-    Router -->|Cross-Sectional| OHLCV
-    Router -->|Market News| NewsFeed
-    Router -->|Finance Glossary| GlossaryView
-
-    OHLCV --> Features
-    Features --> Regime
-    Regime --> Signals
-
-    Signals --> Backtest
-    Backtest --> Validation
-    Backtest --> SSView
-    Validation --> SSView
-
-    Signals --> Rank
-    Rank --> Optimize
-    Optimize --> CSSim
-    Rank --> CSSim
-
-    NewsFeed --> NewsView
-    NewsFeed -->|Stock & Sector News Tab| SSView
+flowchart LR
+    Step1["1. User Dashboard<br/>Select Tickers and Strategy Presets"] --> Step2["2. Market Data<br/>Fetches Historical Prices and Market News"]
+    Step2 --> Step3["3. Strategy Engine<br/>Calculates Buy/Sell Signals, Volatility, and Exits"]
+    Step3 --> Step4["4. Interactive Reports<br/>Displays Equity Curves, Drawdowns, and Risk Ratios"]
 ```
+
+1. User Controls: Choose single stocks or portfolio baskets and select a starter strategy template.
+2. Market Data Retrieval: Automatically loads historical price data and market news for NSE equities.
+3. Strategy and Risk Calculations: Evaluates momentum and volume signals, determines market trend regimes, and calculates trade entry and exit levels.
+4. Interactive Performance Reports: Generates equity growth curves, drawdown charts, and risk-adjusted return ratios.
 
 ## Key Capabilities
 
