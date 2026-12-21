@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/UjanGanguli/QuantV2/main/assets/logo.png" alt="QuantEngine v2 Logo" width="180">
 
-# QuantEngine v2 - Multi-Factor Quantitative Strategy Lab
+# QuantEngine v2: Multi-Factor Quantitative Strategy Lab
 
 [![CI Status](https://github.com/UjanGanguli/QuantV2/actions/workflows/ci.yml/badge.svg)](https://github.com/UjanGanguli/QuantV2/actions/workflows/ci.yml)
 [![Lint Status](https://github.com/UjanGanguli/QuantV2/actions/workflows/lint.yml/badge.svg)](https://github.com/UjanGanguli/QuantV2/actions/workflows/lint.yml)
@@ -17,7 +17,9 @@
   <img src="https://raw.githubusercontent.com/UjanGanguli/QuantV2/main/assets/preview_single_stock.png" alt="QuantEngine v2 Dashboard Preview" width="100%">
 </p>
 
-A quantitative trading research and backtesting application built with Streamlit and Plotly for NSE (National Stock Exchange of India) equities. QuantEngine v2 combines graded multi-factor signals, trend and volatility regime detection, volatility-targeted position sizing, square-root market impact and NSE statutory cost modeling, walk-forward parameter optimization, block-bootstrap and HAC significance testing, and cross-sectional portfolio analytics.
+QuantEngine v2 is an institutional-grade quantitative trading research and backtesting platform built for NSE (National Stock Exchange of India) equities. It combines graded multi-factor alpha signals, market regime classification, volatility-targeted position sizing, square-root market impact and NSE statutory cost modeling, walk-forward parameter optimization, block-bootstrap significance testing, and cross-sectional portfolio analytics.
+
+The live application is hosted on Streamlit Community Cloud at [quantv2.streamlit.app](https://quantv2.streamlit.app/).
 
 ## Architecture
 
@@ -91,38 +93,32 @@ flowchart TB
 
 ### Single-Stock Research Mode
 
-1. Graded Multi-Factor Scoring: Continuous factor scores across momentum, mean reversion, and volume breakout rather than strictly binary triggers.
-2. Regime-Aware Execution: Classifies each trading day into trend and volatility regimes to scale signal strength and dynamically adjust exit thresholds.
-3. Next-Bar Execution and Stop Controls: Supports next_open (default), next_close, and same_close fill timing alongside intraday Low and High ATR hard stops, trailing stops, minimum holding bars, and maximum holding-bar caps.
-4. Whole-Share and Volatility-Targeted Sizing: Scales position size inversely with 20-day realized volatility while enforcing cash bounds on entry and optional whole-share integer quantities for NSE equity delivery.
-5. Execution Cost and NSE Statutory Charges: Models brokerage commission, base slippage, square-root market impact, and optional NSE delivery statutory charges (STT, exchange and SEBI fees, buyer stamp duty, and GST).
-6. Walk-Forward Optimization: Performs in-sample parameter grid selection on each training slice and evaluates out-of-sample folds.
-7. Statistical Significance Testing: Runs circular block bootstrap confidence intervals with Deflated Sharpe Ratio p-values and sign-flip permutation tests against Stock Buy and Hold or Nifty 50.
-8. Presets, Persistence and Exports: Built-in starter strategy templates, independent per-mode result states, Active Run Context banners, JSON preset import and export, and CSV and JSON exports.
+1. Graded Multi-Factor Scoring: Computes continuous, non-binary factor scores across momentum, mean reversion, and volume breakout.
+2. Regime-Aware Execution: Classifies market conditions into trend (bull, bear, neutral) and volatility (low, normal, high) regimes to scale exposure.
+3. Realistic Fill Timing: Fills trades at next-bar open by default, preventing same-bar look-ahead bias.
+4. Volatility-Targeted Position Sizing: Scales position size inversely with 20-day realized volatility while enforcing cash bounds and optional whole-share integer quantities.
+5. Statutory and Impact Cost Modeling: Incorporates brokerage fees, base slippage, square-root market impact, and optional Indian statutory costs (STT, exchange fees, SEBI charges, stamp duty, and GST).
+6. Walk-Forward Parameter Optimization: Optimizes exit parameters on rolling training windows and evaluates performance out-of-sample.
+7. Statistical Significance Testing: Evaluates strategy robustness using circular block bootstrapping, Deflated Sharpe Ratio p-values, and sign-flip permutation tests.
 
 ### Cross-Sectional Portfolio Mode
 
-1. Customizable Universe Presets and Health Reporting: Pick sector and basket presets, customize pre-configured NSE stocks, add custom NSE tickers, and view warnings for skipped symbols.
-2. Cross-Sectional Standardization: Combines rule scores with continuous cross-sectional percentile ranks to prevent zero-score ties.
-3. Portfolio Optimization and Sector Caps: Supports inverse_vol, equal_weight, signal_weighted, min_variance, and risk_parity using shrunk covariance with sector exposure breakdowns.
-4. Historical Weighted and Long-Short Backtests: Simulates historical rebalanced portfolios for all weighting methods plus dollar-neutral top-N vs bottom-N long-short portfolios with turnover costs, short-borrow drag, and rank hysteresis buffers.
-5. Newey-West HAC Information Coefficient: Evaluates rolling Spearman rank correlation at 5-day, 10-day, and 20-day forward horizons with autocorrelation-adjusted t-statistics.
+1. Cross-Sectional Ranking: Standardizes multi-factor scores across a 20-stock NSE universe to build long-only or long-short portfolios.
+2. Portfolio Weighting Schemes: Supports inverse-volatility, equal-weight, signal-weighted, minimum-variance, and risk-parity optimization with sector exposure caps.
+3. Long-Short Backtesting: Simulates dollar-neutral top-N vs bottom-N long-short portfolios with turnover costs, short-borrow drag, and rank hysteresis buffers.
+4. Information Coefficient Analytics: Measures rolling Spearman rank correlation at 5-day, 10-day, and 20-day horizons with autocorrelation-adjusted t-statistics.
 
-### Market News and Category Feed
+### Market News and Glossary
 
-1. Categorized Financial News: Browse recent headlines across India Equities and Indices, Banking and Financials, IT and Technology, Energy, Metals and Autos, Pharma and Consumer, Global Markets and Macro, and Commodities and FX, with recency filters, rule-based tone indicators, custom ticker filtering, and CSV export.
-2. Stock and Sector News Tab: On-demand headlines directly inside Single-Stock analysis alongside benchmark and test tabs.
-
-### Finance Glossary and Jargon Guide
-
-1. Interactive Beginner Guide: Searchable plain-English definitions covering 30+ return, risk and tail, technical indicator, portfolio, statistical validation, and NSE execution terms, with formulas, rules of thumb, examples, and CSV export.
+1. Live Indian Equities News: Categorized news feed across 7 market sectors with automated headline tone classification and CSV export.
+2. Quantitative Finance Glossary: Searchable interactive reference covering 30+ risk, return, execution, and statistical validation metrics.
 
 ## Quick Start
 
 ### Prerequisites
 
-- Python 3.11 or higher
-- Internet access for retrieving historical OHLCV data via yfinance
+1. Python 3.11 or higher.
+2. Internet access for fetching market data via yfinance.
 
 ### Installation
 
@@ -130,21 +126,21 @@ flowchart TB
 git clone https://github.com/UjanGanguli/QuantV2.git
 cd QuantV2
 python -m venv .venv
-# Windows: .venv\Scripts\Activate.ps1
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 pip install -r requirements-dev.txt
 ```
 
-### Running the Application
+### Running the Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-The interactive dashboard will open in your browser at http://localhost:8501.
+Access the interactive web dashboard at http://localhost:8501.
 
-### Running Tests
+### Verification Suite
 
 ```bash
 python -m ruff check .
@@ -153,33 +149,78 @@ python -m pytest -v --cov=. --cov-report=term-missing
 
 ## Quantitative Methodology
 
-1. Feature Engineering: Daily corporate-action-adjusted OHLCV series are transformed into log returns, dual moving averages, Wilder RSI, volatility measures, volume Z-scores, MACD, Bollinger Bands, ATR, rolling Sharpe, and skewness.
-2. Regime Detection: Trend regime (bull, bear, neutral) and volatility regime (low_vol, normal, high_vol) classification.
-3. Multi-Factor Signal Generation: Graded scoring modulated by rolling Sharpe quality gates and regime scaling.
-4. Execution, Sizing and Exits: Next-bar execution, vol-targeted sizing, and multi-control exits.
+### 1. Risk-Adjusted Return Metrics
 
-## Dashboard Reference
+The annualized Sharpe Ratio adjusts excess returns for annualized realized volatility:
 
-- Single Stock Mode features 11 comprehensive analysis tabs.
-- Cross-Sectional Mode features 4 specialized portfolio allocation and backtesting tabs.
+$$\text{Sharpe} = \sqrt{252} \cdot \frac{\mu_r - r_f}{\sigma_r}$$
 
-## Project Structure
+where $\mu_r$ is the mean daily return, $r_f$ is the daily risk-free rate, and $\sigma_r$ is daily return standard deviation.
 
-Modular organization separating data ingestion, core quantitative calculations, chart rendering, and Streamlit view layers.
+The Sortino Ratio replaces total volatility with downside deviation:
+
+$$\text{Sortino} = \sqrt{252} \cdot \frac{\mu_r - r_f}{\sigma_D}$$
+
+where $\sigma_D$ is the standard deviation of negative daily returns.
+
+The Calmar Ratio measures return relative to maximum drawdown:
+
+$$\text{Calmar} = \frac{\text{CAGR}}{|\text{Max Drawdown}|}$$
+
+### 2. Deflated Sharpe Ratio (DSR)
+
+To account for backtest overfitting across multiple trial configurations, the Deflated Sharpe Ratio adjusts the estimated Sharpe Ratio for the number of tested trials $N$ and the variance of trial estimates:
+
+$$p_0 = \Phi \left( \frac{(S - S_0) \sqrt{T-1}}{\sqrt{1 - \gamma_1 S + \frac{\gamma_2 - 1}{4} S^2}} \right)$$
+
+where $S$ is the observed Sharpe ratio, $S_0$ is the expected maximum Sharpe under the null hypothesis, $T$ is sample length, and $\gamma_1, \gamma_2$ represent skewness and kurtosis.
+
+## Stock Universe
+
+Pre-configured 20-stock NSE large-cap universe covering Energy, IT, Financials, FMCG, Autos, Metals, Pharma, Consumer, Telecom, and Industrials.
+
+| Ticker | Company | Sector |
+| --- | --- | --- |
+| RELIANCE.NS | Reliance Industries | Energy |
+| TCS.NS | Tata Consultancy Services | IT |
+| INFY.NS | Infosys | IT |
+| HDFCBANK.NS | HDFC Bank | Financials |
+| ICICIBANK.NS | ICICI Bank | Financials |
+| BHARTIARTL.NS | Bharti Airtel | Telecom |
+| SBIN.NS | State Bank of India | Financials |
+| ITC.NS | ITC Limited | FMCG |
+| LT.NS | Larsen and Toubro | Industrials |
+| WIPRO.NS | Wipro | IT |
+| HINDUNILVR.NS | Hindustan Unilever | FMCG |
+| KOTAKBANK.NS | KOTAK Mahindra Bank | Financials |
+| MARUTI.NS | Maruti Suzuki | Autos |
+| TATAMOTORS.NS | Tata Motors | Autos |
+| TATASTEEL.NS | Tata Steel | Metals |
+| AXISBANK.NS | Axis Bank | Financials |
+| BAJFINANCE.NS | Bajaj Finance | Financials |
+| SUNPHARMA.NS | Sun Pharma | Pharma |
+| TITAN.NS | Titan Company | Consumer |
+| ADANIENT.NS | Adani Enterprises | Industrials |
+
+## Deployment, Releases, and Packaging
+
+1. Streamlit Cloud Deployment: QuantEngine v2 runs as an interactive Streamlit application deployed at [quantv2.streamlit.app](https://quantv2.streamlit.app/).
+2. GitHub Releases: Releases are tagged on GitHub for stable version history.
+3. Application Workflow: As an application dashboard rather than a library, running via Streamlit Cloud or local virtual environment is the primary execution path.
 
 ## Authors and Maintainers
 
-- Original Creator and Owner: Ujan Ganguli
-- Core Maintainer and Code Reviewer: Shashank Singh
+1. Original Creator and Repository Owner: Ujan Ganguli (UjanGanguli on GitHub)
+2. Core Maintainer and Code Reviewer: Shashank Singh (ShashankS1011 on GitHub)
 
 ## Contributing
 
-See CONTRIBUTING.md for development workflow and issue contribution guidelines.
+See CONTRIBUTING.md for contribution guidelines and open issue details.
 
 ## Security
 
-See SECURITY.md for vulnerability reporting guidelines.
+See SECURITY.md for vulnerability disclosure instructions.
 
 ## License
 
-Licensed under the MIT License. See LICENSE and NOTICE for full terms.
+Licensed under the MIT License. See LICENSE and NOTICE for details.
