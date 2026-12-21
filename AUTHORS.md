@@ -1,19 +1,19 @@
 # Authors & Maintainers
 
-This file records the official authorship, ownership, and maintainership of **QuantEngine v2 (`QuantV2`)**.
+This file records official authorship, ownership, and maintainership of QuantEngine v2.
 
-## Creator & Project Owner
+## Creator and Project Owner
 
-- **Ujan Ganguli** ([@UjanGanguli](https://github.com/UjanGanguli))
-  - Role: Original Creator, Concept Author & Repository Owner
-  - Copyright Holder: `Copyright (c) 2026 Ujan Ganguli`
+Ujan Ganguli (UjanGanguli on GitHub)
+- Role: Original Creator, Concept Author and Repository Owner
+- Copyright Holder: Copyright (c) 2026 Ujan Ganguli
 
-## Lead Developer & Core Maintainer
+## Core Maintainer and Code Reviewer
 
-- **Shashank Singh** ([@ShashankS1011](https://github.com/ShashankS1011))
-  - Role: Lead Developer & Maintainer (`shashanksingh631@gmail.com`)
-  - Scope: Quantitative engine architecture, NSE execution & cost modeling, walk-forward and significance testing, cross-sectional portfolio analytics, Market News & Finance Glossary views, UI/UX engineering, CI/CD, and automated testing.
+Shashank Singh (ShashankS1011 on GitHub)
+- Role: Core Maintainer and Code Reviewer
+- Scope: Code review, pull request evaluation, architectural testing, CI/CD oversight, and quality assurance assisting the project owner.
 
 ## Community Contributors
 
-Open-source contributors who submit merged pull requests under [CONTRIBUTING.md](CONTRIBUTING.md) are gratefully acknowledged in Git history (`git shortlog -sn`) and GitHub contributor insights. All contributions remain licensed under the project's [MIT License](LICENSE) with original authorship attribution preserved in [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
+Open-source contributors who submit merged pull requests under CONTRIBUTING.md are acknowledged in Git history and GitHub contributor insights. All contributions remain licensed under the project's MIT License with original authorship attribution preserved in NOTICE and CITATION.cff.
