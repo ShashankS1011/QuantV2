@@ -61,6 +61,14 @@ SECTOR_TO_NEWS_CATEGORY: Dict[str, str] = {
 }
 
 
+def _prepare_ohlcv(frame: pd.DataFrame) -> pd.DataFrame:
+    """Keep naive dates intact and express aware timestamps as naive UTC."""
+    prices = frame[REQUIRED_OHLCV_COLS].dropna().copy()
+    if isinstance(prices.index, pd.DatetimeIndex) and prices.index.tz is not None:
+        prices.index = prices.index.tz_convert(None)
+    return prices
+
+
 @st.cache_data(ttl=900, show_spinner=False)
 def fetch_data(
     ticker: str,
@@ -86,8 +94,7 @@ def fetch_data(
     if missing:
         logger.warning("Incomplete OHLCV columns for %s (missing %s)", ticker, missing)
         return pd.DataFrame()
-    df = df[REQUIRED_OHLCV_COLS].dropna().copy()
-    return df
+    return _prepare_ohlcv(df)
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -124,7 +131,7 @@ def fetch_multi(
                     if not all(col in t_frame.columns for col in REQUIRED_OHLCV_COLS):
                         logger.warning("Batch frame for %s missing required OHLCV columns; falling back.", t)
                         continue
-                    sub = t_frame[REQUIRED_OHLCV_COLS].dropna().copy()
+                    sub = _prepare_ohlcv(t_frame)
                     if len(sub) > 100:
                         data[t] = sub
                 except Exception as exc:

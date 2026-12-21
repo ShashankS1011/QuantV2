@@ -55,6 +55,34 @@ def test_fetch_data_handles_multiindex_and_empty():
         assert empty_out.empty
 
 
+def test_fetch_data_aligns_aware_benchmark_with_naive_prices():
+    data_layer.fetch_data.clear()
+    prices = make_synthetic_ohlcv(n_days=140)
+    benchmark = prices.tz_localize("UTC").tz_convert("Asia/Kolkata")
+
+    with patch.object(data_layer.yf, "download", side_effect=[prices, benchmark]):
+        stock = data_layer.fetch_data("RELIANCE.NS")
+        nifty = data_layer.fetch_data("^NSEI")
+
+    common = stock.index.intersection(nifty.index)
+    assert common.equals(prices.index)
+    pd.testing.assert_series_equal(nifty.loc[common, "Close"], prices["Close"], check_freq=False)
+
+
+def test_fetch_multi_aligns_aware_batch_with_naive_fallback():
+    data_layer.fetch_multi.clear()
+    data_layer.fetch_data.clear()
+    prices = make_synthetic_ohlcv(n_days=140)
+    aware = prices.tz_localize("UTC").tz_convert("America/New_York")
+    batch = pd.concat({"TCS.NS": aware}, axis=1)
+
+    with patch.object(data_layer.yf, "download", side_effect=[batch, prices]):
+        result = data_layer.fetch_multi(["TCS.NS", "INFY.NS"])
+
+    combined = result["TCS.NS"].join(result["INFY.NS"].add_suffix("_fallback"))
+    assert combined.index.equals(prices.index)
+
+
 def test_fetch_multi_batch_and_fallback():
     data_layer.fetch_multi.clear()
     data_layer.fetch_data.clear()
