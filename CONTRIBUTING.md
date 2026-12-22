@@ -22,3 +22,4 @@ This repository is created and owned by Ujan Ganguli with Shashank Singh serving
 4. Code and Style Conventions: Follow Ruff configuration in pyproject.toml and maintain zero-emoji compliance.
 5. Run Tests: Execute pytest and ruff check locally before opening a pull request.
 6. Submit a Pull Request: Reference the linked issue and keep changes focused.
+7. Co-Authorship: All collaborative contributions support git co-authorship trailers (`Co-authored-by: Name <email>`).
