@@ -26,6 +26,23 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -r requirements-dev.txt
 
+      - name: Validate YAML metadata
+        run: |
+          python - <<'EOF'
+          import sys
+          import yaml
+
+          failed = []
+          for path in ("CITATION.cff", ".github/dependabot.yml", ".github/ISSUE_TEMPLATE/config.yml"):
+              try:
+                  with open(path, encoding="utf-8") as stream:
+                      yaml.safe_load(stream)
+              except (OSError, ValueError, yaml.YAMLError):
+                  failed.append(path)
+          if failed:
+              sys.exit("Invalid or unreadable YAML: " + ", ".join(failed))
+          EOF
+
       - name: Lint check
         run: python -m ruff check .
 
