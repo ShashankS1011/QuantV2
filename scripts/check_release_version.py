@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The QuantV2 contributors
+
 """Verify that a release tag matches the version recorded in CITATION.cff."""
 
 from __future__ import annotations
