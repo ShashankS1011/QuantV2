@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Run stale automation
-        uses: actions/stale@v9
+        uses: actions/stale@v11
         with:
           repo-token: ${{ github.token }}
           days-before-issue-stale: 60
