@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The QuantV2 contributors
+
 """Offline tests for repository automation helper scripts."""
 
 import importlib.util
