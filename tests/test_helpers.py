@@ -3,6 +3,7 @@
 
 """Offline tests for views.helpers."""
 
+
 import pytest
 
 from views.helpers import render_metric_card
