@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The QuantV2 contributors
+
 """Check pull request title, linked issue, checklist and size from environment values."""
 
 from __future__ import annotations
