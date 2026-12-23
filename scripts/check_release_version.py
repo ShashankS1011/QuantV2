@@ -27,13 +27,9 @@ def version_errors(tag: str, citation_text: str) -> list[str]:
         return errors
     recorded = citation_version(citation_text)
     if recorded is None:
-        errors.append(
-            "CITATION.cff has no version field. Add the release version before tagging."
-        )
+        errors.append("CITATION.cff has no version field. Add the release version before tagging.")
     elif recorded.lstrip("v") != tag.lstrip("v"):
-        errors.append(
-            f"Tag {tag} does not match CITATION.cff version {recorded}."
-        )
+        errors.append(f"Tag {tag} does not match CITATION.cff version {recorded}.")
     return errors
 
 
