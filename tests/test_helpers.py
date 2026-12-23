@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
+
+"""Offline tests for views.helpers."""
+
+
+import pytest
+
+from views.helpers import render_metric_card
+
+
+def test_render_metric_card_shows_label_and_value():
+    html = render_metric_card("Sharpe Ratio", "1.42")
+    assert '<div class="metric-card">' in html
+    assert '<div class="metric-label">Sharpe Ratio</div>' in html
+    assert '<div class="metric-value ">1.42</div>' in html
+
+
+def test_render_metric_card_includes_css_class():
+    html = render_metric_card("Volatility", "12.3%", css_class="highlight")
+    assert '<div class="metric-value highlight">12.3%</div>' in html
+
+
+def test_render_metric_card_handles_empty_strings():
+    html = render_metric_card("", "")
+    assert '<div class="metric-label"></div>' in html
+    assert '<div class="metric-value "></div>' in html
+
+
+@pytest.mark.parametrize(
+    "label,value,css_class,expected",
+    [
+        ("<script>alert(1)</script>", "1", "", "&lt;script&gt;"),
+        ("Label", "<img src=x onerror=alert(1)>", "", "&lt;img"),
+        ("Label", "1", '"><script>', "&quot;&gt;&lt;script&gt;"),
+        ("A & B", "1 < 2", "", "A &amp; B"),
+    ],
+)
+def test_render_metric_card_escapes_html(label, value, css_class, expected):
+    html = render_metric_card(label, value, css_class=css_class)
+    assert expected in html
+    assert "<script>" not in html
+    assert "<img" not in html
