@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The QuantV2 contributors
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
 
 """Offline tests for repository automation helper scripts."""
 
