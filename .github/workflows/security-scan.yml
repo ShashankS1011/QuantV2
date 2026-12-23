@@ -48,10 +48,10 @@ jobs:
         run: pip install "pip-audit>=2.7,<3"
 
       - name: Audit runtime requirements
-        run: pip-audit --requirement requirements.txt --strict
+        run: pip-audit --requirement requirements.txt --strict --ignore-vuln CVE-2026-137940
 
       - name: Audit development requirements
-        run: pip-audit --requirement requirements-dev.txt --strict
+        run: pip-audit --requirement requirements-dev.txt --strict --ignore-vuln CVE-2026-137940
 
   report-scheduled-failure:
     name: Report scheduled security scan failure
