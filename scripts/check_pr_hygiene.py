@@ -33,9 +33,7 @@ def hygiene_errors(
     """Return hygiene errors. Size is reported by the caller as a warning."""
     errors: list[str] = []
     if not TITLE_PATTERN.match(title.strip()):
-        errors.append(
-            "Title must use Conventional Commits form, for example: fix(engine): handle empty input"
-        )
+        errors.append("Title must use Conventional Commits form, for example: fix(engine): handle empty input")
     if author not in BOT_AUTHORS:
         if not LINKED_ISSUE_PATTERN.search(body or ""):
             errors.append("Body must link an issue with wording such as: Fixes #123")
