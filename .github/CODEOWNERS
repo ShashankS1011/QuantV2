@@ -1,16 +1,18 @@
-# Code Owners for QuantEngine v2 (QuantV2)
-# Protects licensing, creator attribution, security policies, and CI workflows.
-
-# Legal, licensing, and creator attribution files require Creator/Owner review
+# Legal, licensing, and creator attribution files require creator review.
 /LICENSE                  @UjanGanguli
 /NOTICE                   @UjanGanguli
 
-# Authorship, citation, governance, security, and CI safeguards
+# Governance, security, automation, and dependency safeguards.
 /AUTHORS.md               @UjanGanguli @ShashankS1011
 /CITATION.cff             @UjanGanguli @ShashankS1011
 /SECURITY.md              @UjanGanguli @ShashankS1011
 /CONTRIBUTING.md          @UjanGanguli @ShashankS1011
 /.github/                 @UjanGanguli @ShashankS1011
+/.github/workflows/       @UjanGanguli @ShashankS1011
+/.github/dependabot.yml   @UjanGanguli @ShashankS1011
+/requirements.txt         @UjanGanguli @ShashankS1011
+/requirements-dev.txt     @UjanGanguli @ShashankS1011
+/scripts/                 @UjanGanguli @ShashankS1011
 
-# Default owners for source code, views, tests, and documentation
+# Default owners for source code, views, tests, and documentation.
 *                         @UjanGanguli @ShashankS1011
