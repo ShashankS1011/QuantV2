@@ -544,8 +544,8 @@ def test_open_source_governance_and_attribution_files():
         "SECURITY.md",
         ".github/CODEOWNERS",
         ".github/PULL_REQUEST_TEMPLATE.md",
-        ".github/ISSUE_TEMPLATE/bug_report.md",
-        ".github/ISSUE_TEMPLATE/feature_request.md",
+        ".github/ISSUE_TEMPLATE/bug_report.yml",
+        ".github/ISSUE_TEMPLATE/feature_request.yml",
         ".github/ISSUE_TEMPLATE/config.yml",
     ]
     for rel_path in required_files:

@@ -1,0 +1,48 @@
+name: Stale Issues and Pull Requests
+
+on:
+  schedule:
+    - cron: "45 3 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: stale-${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  stale:
+    name: Mark and close stale items
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Run stale automation
+        uses: actions/stale@v9
+        with:
+          repo-token: ${{ github.token }}
+          days-before-issue-stale: 60
+          days-before-issue-close: 14
+          days-before-pr-stale: 45
+          days-before-pr-close: 14
+          stale-issue-label: stale
+          stale-pr-label: stale
+          exempt-issue-labels: pinned,security,help wanted,good first issue
+          exempt-pr-labels: pinned,security
+          exempt-draft-pr: true
+          stale-issue-message: >-
+            This issue has had no activity for 60 days. Please add an update if it is still needed.
+            It will close in 14 days without further activity.
+          close-issue-message: >-
+            Closing this issue after a further 14 days without activity.
+            Please reopen it with fresh details if it is still needed.
+          stale-pr-message: >-
+            This pull request has had no activity for 45 days. Please add an update if it is still wanted.
+            It will close in 14 days without further activity.
+          close-pr-message: >-
+            Closing this pull request after a further 14 days without activity.
+            Please reopen it when work resumes.
+          operations-per-run: 100

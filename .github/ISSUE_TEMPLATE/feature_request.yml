@@ -1,0 +1,39 @@
+name: Feature Request
+description: Suggest a new quantitative indicator, risk metric, chart, or UX improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the capability you want to add.
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation and quantitative rationale
+      description: What research, risk management, or usability gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed design
+      description: Name affected modules, inputs, configuration parameters, and offline tests.
+      placeholder: |
+        Affected modules:
+        Inputs and parameters:
+        Offline tests:
+    validations:
+      required: true
+  - type: checkboxes
+    id: guarantees
+    attributes:
+      label: Project guarantees
+      options:
+        - label: Preserves no lookahead execution guarantees
+          required: true
+        - label: Can be tested offline with synthetic data or mocked app tests
+          required: true

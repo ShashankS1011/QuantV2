@@ -4,31 +4,110 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to verify and package
+        required: true
+        type: string
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  verify:
+    name: Verify release
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
 
-      - name: Build Release Artifacts
+      - name: Install dependencies
         run: |
-          pip install build
-          python -m build
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
 
-      - name: Create GitHub Actions Release
+      - name: Check tag matches citation version
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: python scripts/check_release_version.py "$RELEASE_TAG"
+
+      - name: Lint release code
+        run: |
+          python -m ruff check .
+          python -m ruff format --check scripts tests/test_automation_scripts.py
+
+      - name: Test release code
+        run: python -m pytest -q
+
+  package:
+    name: Package draft release
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build source archive and checksums
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix="QuantV2-${RELEASE_TAG}/" \
+            --output="dist/QuantV2-${RELEASE_TAG}.zip" HEAD
+          cd dist
+          sha256sum "QuantV2-${RELEASE_TAG}.zip" > SHA256SUMS.txt
+
+      - name: Generate software bill of materials
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: spdx-json
+          output-file: dist/QuantV2.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+
+      - name: Attest release archive provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/QuantV2-*.zip
+
+      - name: Create draft GitHub release
         uses: softprops/action-gh-release@v3
         with:
-          files: dist/*
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          draft: true
           generate_release_notes: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          files: |
+            dist/QuantV2-*.zip
+            dist/SHA256SUMS.txt
+            dist/QuantV2.spdx.json
