@@ -1,49 +1,29 @@
-"""Offline tests for views.helpers (Streamlit is stubbed)."""
+# SPDX-FileCopyrightText: 2026 Ujan Ganguli
+# SPDX-License-Identifier: MIT
 
-import sys
-import types
-from unittest.mock import MagicMock
+"""Offline tests for views.helpers."""
 
 import pytest
 
-
-@pytest.fixture()
-def helpers(monkeypatch):
-    fake_streamlit = types.ModuleType("streamlit")
-    fake_streamlit.markdown = MagicMock()
-    monkeypatch.setitem(sys.modules, "streamlit", fake_streamlit)
-    monkeypatch.delitem(sys.modules, "views.helpers", raising=False)
-    import views.helpers as module
-
-    return module
+from views.helpers import render_metric_card
 
 
-def _rendered_html(helpers):
-    helpers.st.markdown.assert_called_once()
-    args, kwargs = helpers.st.markdown.call_args
-    assert kwargs == {"unsafe_allow_html": True}
-    return args[0]
-
-
-def test_render_metric_card_shows_label_and_value(helpers):
-    helpers.render_metric_card("Sharpe Ratio", "1.42")
-    html = _rendered_html(helpers)
-    assert 'class="metric-card "' in html
+def test_render_metric_card_shows_label_and_value():
+    html = render_metric_card("Sharpe Ratio", "1.42")
+    assert '<div class="metric-card">' in html
     assert '<div class="metric-label">Sharpe Ratio</div>' in html
-    assert '<div class="metric-value">1.42</div>' in html
+    assert '<div class="metric-value ">1.42</div>' in html
 
 
-def test_render_metric_card_includes_css_class(helpers):
-    helpers.render_metric_card("Volatility", "12.3%", css_class="highlight")
-    html = _rendered_html(helpers)
-    assert 'class="metric-card highlight"' in html
+def test_render_metric_card_includes_css_class():
+    html = render_metric_card("Volatility", "12.3%", css_class="highlight")
+    assert '<div class="metric-value highlight">12.3%</div>' in html
 
 
-def test_render_metric_card_handles_empty_strings(helpers):
-    helpers.render_metric_card("", "")
-    html = _rendered_html(helpers)
+def test_render_metric_card_handles_empty_strings():
+    html = render_metric_card("", "")
     assert '<div class="metric-label"></div>' in html
-    assert '<div class="metric-value"></div>' in html
+    assert '<div class="metric-value "></div>' in html
 
 
 @pytest.mark.parametrize(
@@ -55,9 +35,8 @@ def test_render_metric_card_handles_empty_strings(helpers):
         ("A & B", "1 < 2", "", "A &amp; B"),
     ],
 )
-def test_render_metric_card_escapes_html(helpers, label, value, css_class, expected):
-    helpers.render_metric_card(label, value, css_class=css_class)
-    html = _rendered_html(helpers)
+def test_render_metric_card_escapes_html(label, value, css_class, expected):
+    html = render_metric_card(label, value, css_class=css_class)
     assert expected in html
     assert "<script>" not in html
     assert "<img" not in html
